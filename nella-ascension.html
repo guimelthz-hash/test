@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop Ascension™ — Nella Mehissou</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #1a0a14;
+    --plum: #4a1535;
+    --violet: #7c2d6e;
+    --rose: #c4607a;
+    --gold: #d4a853;
+    --cream: #fdf6ee;
+    --warm-white: #fff9f4;
+    --text-dark: #1a0a14;
+    --text-mid: #5c3347;
+    --text-light: #9b7389;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 80px 5vw 60px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(124,45,110,0.45) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(196,96,122,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,168,83,0.15);
+    border: 1px solid rgba(212,168,83,0.4);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '✦';
+    font-size: 10px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rose);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 16px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: rgba(253,246,238,0.65);
+    font-weight: 300;
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, #e8b96a 100%);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(212,168,83,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(212,168,83,0.5);
+  }
+
+  .hero-trust {
+    font-size: 13px;
+    color: rgba(253,246,238,0.4);
+    font-weight: 300;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    animation: bounce 2s ease infinite;
+  }
+
+  .hero-scroll span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  .hero-scroll svg { color: var(--cream); }
+
+  /* ─── BEFORE/AFTER ─── */
+  .ba-section {
+    background: var(--cream);
+    padding: 100px 5vw;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.15;
+    margin-bottom: 60px;
+  }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .ba-col {
+    padding: 48px 44px;
+  }
+
+  .ba-col.before {
+    background: #f0e8ec;
+  }
+
+  .ba-col.after {
+    background: var(--plum);
+  }
+
+  .ba-col-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .ba-col.before .ba-col-label { color: var(--rose); }
+  .ba-col.after .ba-col-label { color: var(--gold); }
+
+  .ba-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+
+  .ba-list li {
+    font-size: 15px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ba-col.before .ba-list li { color: var(--text-mid); }
+  .ba-col.after .ba-list li { color: rgba(253,246,238,0.9); }
+
+  .ba-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── PROGRAM ─── */
+  .program-section {
+    background: var(--deep);
+    padding: 100px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .program-section::before {
+    content: 'ASCENSION';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.02);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .program-section .section-title { color: var(--cream); }
+
+  .program-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .axe-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 36px 32px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .axe-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--violet), var(--rose));
+    border-radius: 16px 16px 0 0;
+  }
+
+  .axe-card:hover {
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-4px);
+    border-color: rgba(212,168,83,0.2);
+  }
+
+  .axe-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(212,168,83,0.18);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .axe-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .axe-desc {
+    font-size: 14px;
+    color: rgba(253,246,238,0.55);
+    line-height: 1.7;
+  }
+
+  .axe-tag {
+    margin-top: 20px;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  /* ─── BONUSES ─── */
+  .bonus-section {
+    background: var(--warm-white);
+    padding: 100px 5vw;
+  }
+
+  .bonus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+  }
+
+  .bonus-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    background: white;
+    border: 1px solid #f0e0e8;
+    border-radius: 14px;
+    padding: 28px 32px;
+    transition: all 0.3s ease;
+  }
+
+  .bonus-item:hover {
+    border-color: var(--rose);
+    box-shadow: 0 8px 32px rgba(196,96,122,0.1);
+  }
+
+  .bonus-ico {
+    width: 52px; height: 52px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--violet), var(--rose));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .bonus-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .bonus-content p {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  .bonus-value {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  /* ─── PRICING ─── */
+  .pricing-section {
+    background: linear-gradient(160deg, var(--plum) 0%, var(--deep) 100%);
+    padding: 100px 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-section::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(196,96,122,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pricing-section .section-title { color: var(--cream); }
+
+  .pricing-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 56px 48px;
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.35);
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: -16px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--gold), #e8b96a);
+    color: var(--deep);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .pricing-old {
+    font-size: 16px;
+    color: var(--text-light);
+    text-decoration: line-through;
+    margin-bottom: 8px;
+  }
+
+  .pricing-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--plum);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pricing-price sup { font-size: 2rem; vertical-align: super; }
+
+  .pricing-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 36px;
+  }
+
+  .pricing-includes {
+    list-style: none;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .pricing-includes li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+
+  .pi-check {
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--violet), var(--rose));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: white;
+    margin-top: 1px;
+  }
+
+  .pricing-guarantee {
+    background: linear-gradient(135deg, rgba(124,45,110,0.08), rgba(196,96,122,0.08));
+    border: 1px solid rgba(124,45,110,0.15);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .pricing-guarantee strong { color: var(--violet); }
+
+  .pricing-scarcity {
+    font-size: 13px;
+    color: var(--rose);
+    font-weight: 600;
+    margin-top: 16px;
+  }
+
+  /* ─── NELLA ─── */
+  .nella-section {
+    background: var(--cream);
+    padding: 100px 5vw;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .nella-img-wrap {
+    flex-shrink: 0;
+    width: 280px; height: 360px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--plum), var(--rose));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nella-img-wrap::after {
+    content: 'NM';
+    position: absolute;
+    bottom: 24px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.12);
+  }
+
+  .nella-initials {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: -4px;
+  }
+
+  .nella-content {}
+
+  .nella-content blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--plum);
+    line-height: 1.5;
+    margin-bottom: 28px;
+    border-left: 3px solid var(--gold);
+    padding-left: 24px;
+  }
+
+  .nella-content p {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .nella-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 36px;
+  }
+
+  .nella-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--violet);
+    line-height: 1;
+  }
+
+  .nella-stat span {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: var(--deep);
+    padding: 120px 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(124,45,110,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .final-cta .section-title {
+    color: var(--cream);
+    font-size: clamp(2rem, 5vw, 4rem);
+    max-width: 760px;
+    margin: 0 auto 20px;
+  }
+
+  .final-cta-sub {
+    font-size: 17px;
+    color: rgba(253,246,238,0.55);
+    max-width: 540px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  .final-cta .btn-primary {
+    font-size: 17px;
+    padding: 22px 56px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #100608;
+    padding: 36px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(253,246,238,0.3);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .ba-grid { grid-template-columns: 1fr; }
+    .nella-section { flex-direction: column; gap: 40px; }
+    .nella-img-wrap { width: 100%; max-width: 320px; margin: 0 auto; }
+    .nella-stats { gap: 24px; }
+    .pricing-card { padding: 40px 24px; }
+    .pricing-price { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-badge">Workshop · 5 Semaines · 12 places max</div>
+  <p class="hero-eyebrow">Nella Mehissou · Leadership & Management</p>
+  <h1 class="hero-title">
+    Passez du<br>
+    manager<br>
+    <em>au leader.</em>
+  </h1>
+  <p class="hero-subtitle">
+    En 5 semaines, intégrez les 4 axes incontournables du Workshop <strong style="color:var(--cream)">Ascension™</strong> et réinventez complètement votre style de management — même si vous avez déjà tout essayé sans succès.
+  </p>
+  <div class="hero-cta-group">
+    <a href="#pricing" class="btn-primary">Rejoindre l'Ascension™ — 597€</a>
+    <span class="hero-trust">⏳ Seulement 6 places Early-Bird disponibles</span>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ─── BEFORE / AFTER ─── -->
+<section class="ba-section">
+  <div style="max-width: 960px; margin: 0 auto;">
+    <span class="section-label reveal">La réalité</span>
+    <h2 class="section-title reveal">Vous reconnaissez-vous ?</h2>
+
+    <div class="ba-grid reveal">
+      <div class="ba-col before">
+        <p class="ba-col-label">Avant l'Ascension™</p>
+        <ul class="ba-list">
+          <li><span class="ba-icon">😮‍💨</span>Vous donnez des ordres, contrôlez, rapportez — c'est épuisant et ça n'inspire personne.</li>
+          <li><span class="ba-icon">👁️</span>Votre équipe vous voit comme un "boss", pas comme quelqu'un qui les booste vraiment.</li>
+          <li><span class="ba-icon">🤔</span>Vous ne comprenez pas pourquoi certains collaborateurs ne réagissent pas comme prévu.</li>
+          <li><span class="ba-icon">🚫</span>Pas de loyauté, pas d'engagement. Vous êtes limité dans votre impact.</li>
+        </ul>
+      </div>
+      <div class="ba-col after">
+        <p class="ba-col-label">Après l'Ascension™</p>
+        <ul class="ba-list">
+          <li><span class="ba-icon">✨</span>Vous comprenez comment chaque membre fonctionne grâce aux 6 types de personnalité PCM.</li>
+          <li><span class="ba-icon">🧠</span>Vous gérez vos émotions intelligemment — calme et aligné même sous pression.</li>
+          <li><span class="ba-icon">💬</span>Vous communiquez de manière assertive. On vous écoute. On vous respecte. On vous suit.</li>
+          <li><span class="ba-icon">🚀</span>Vous devenez un leader inspirant. L'engagement monte. Les résultats explosent.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROGRAMME ─── -->
+<section class="program-section">
+  <div style="max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;">
+    <span class="section-label reveal" style="color: var(--rose);">Le parcours</span>
+    <h2 class="section-title reveal">Les 4 Axes de votre<br><em style="font-style:italic; color: var(--gold)">transformation</em></h2>
+
+    <div class="program-grid">
+
+      <div class="axe-card reveal">
+        <div class="axe-num">0</div>
+        <h3 class="axe-title">"Connais-toi pour mieux manager"</h3>
+        <p class="axe-desc">Votre Portrait de Personnalité™ PCM — utilisé par la NASA. Rapport personnalisé +30 pages sur vos 4 axes clés : types, besoins, stress, styles de relation.</p>
+        <span class="axe-tag">Fondation · Avant la séance 1</span>
+      </div>
+
+      <div class="axe-card reveal">
+        <div class="axe-num">1</div>
+        <h3 class="axe-title">"Les 6 types de personnalité & comment les manager"</h3>
+        <p class="axe-desc">Décryptez ce qui motive, frustre et bloque chaque profil de votre équipe. Fini le "one-size-fits-all". Vous parlez enfin le bon langage à chacun.</p>
+        <span class="axe-tag">Séance 1 · Atelier + décodage collectif</span>
+      </div>
+
+      <div class="axe-card reveal">
+        <div class="axe-num">2</div>
+        <h3 class="axe-title">"Gérer vos émotions, gérer votre équipe"</h3>
+        <p class="axe-desc">Besoins psychologiques, séquence de stress, masques émotionnels. Vous devenez stable, aligné. Votre équipe voit un leader solide — pas quelqu'un qui déverse sa frustration.</p>
+        <span class="axe-tag">Séance 2 · Atelier révélation</span>
+      </div>
+
+      <div class="axe-card reveal">
+        <div class="axe-num">3</div>
+        <h3 class="axe-title">"Communication assertive — l'art de dire non, commander, inspirer"</h3>
+        <p class="axe-desc">Canaux PCM, assertivité authentique, les 4 questions puissantes que tous les leaders posent. Jeux de rôle en live sur les conversations difficiles.</p>
+        <span class="axe-tag">Séance 3 · Atelier intensif</span>
+      </div>
+
+      <div class="axe-card reveal" style="border-color: rgba(212,168,83,0.25);">
+        <div class="axe-num">4</div>
+        <h3 class="axe-title">"Du manager traditionnel au leader inspirant"</h3>
+        <p class="axe-desc">Styles de management PCM, votre leadership signature, plan 30-60-90 jours. Votre posture change. Tout change après.</p>
+        <span class="axe-tag">Séance 4 · Masterclass + plan personnel</span>
+      </div>
+
+      <div class="axe-card reveal" style="background: rgba(212,168,83,0.07); border-color: rgba(212,168,83,0.2);">
+        <div class="axe-num" style="color: rgba(212,168,83,0.4);">★</div>
+        <h3 class="axe-title" style="color: var(--gold);">"Ancrage & Accélération"</h3>
+        <p class="axe-desc" style="color: rgba(253,246,238,0.6);">Séance bonus offerte : bilan 40 jours, victoires, blocages résiduels, consolidation de la transformation.</p>
+        <span class="axe-tag" style="color: var(--gold);">Séance 5 · Bonus offert ✦</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── BONUSES ─── -->
+<section class="bonus-section">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <span class="section-label reveal">Pour aller encore plus loin</span>
+    <h2 class="section-title reveal">3 bonus pour<br>accélérer votre Ascension</h2>
+
+    <div class="bonus-list">
+      <div class="bonus-item reveal">
+        <div class="bonus-ico">🎯</div>
+        <div class="bonus-content">
+          <h4>Coaching 1-à-1 (45 min)</h4>
+          <p>Après la séance 4, une session privée avec Nella pour débloquer votre problématique spécifique — comportement d'équipe, personnalité difficile, situation complexe. Une action concrète et immédiate.</p>
+          <span class="bonus-value">Valeur habituelle : 150€ — Offert ✦</span>
+        </div>
+      </div>
+
+      <div class="bonus-item reveal">
+        <div class="bonus-ico">📋</div>
+        <div class="bonus-content">
+          <h4>Workbook "Les 4 Questions Puissantes de Leadership"</h4>
+          <p>Une feuille à coller sur votre bureau. Avant chaque conversation importante avec un collaborateur, ces 4 questions transforment complètement votre approche.</p>
+          <span class="bonus-value">Valeur habituelle : 17€ — Offert ✦</span>
+        </div>
+      </div>
+
+      <div class="bonus-item reveal">
+        <div class="bonus-ico">🤝</div>
+        <div class="bonus-content">
+          <h4>Suivi personnalisé 30 jours</h4>
+          <p>Communication directe avec Nella, challenges sur vos avancées, micro-ajustements si besoin. Vous n'êtes jamais seul dans votre transformation.</p>
+          <span class="bonus-value">Valeur : Inestimable ✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Early Bird surprises -->
+    <div style="margin-top: 56px; padding: 40px 40px; background: linear-gradient(135deg, rgba(74,21,53,0.06), rgba(124,45,110,0.08)); border: 1px solid rgba(124,45,110,0.15); border-radius: 16px;" class="reveal">
+      <p class="section-label" style="margin-bottom: 12px;">Exclusif · 6 premiers inscrits</p>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--plum); margin-bottom: 24px;">3 Surprises réservées aux Early-Birds</h3>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; gap: 14px; align-items: flex-start;">
+          <span style="color: var(--gold); font-size: 18px; flex-shrink: 0; margin-top: 2px;">✦</span>
+          <div>
+            <strong style="font-size: 14px; color: var(--deep);">Guide "Bye Bye Syndrome d'Imposteur" — La Méthode NELLA</strong>
+            <p style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Le guide 5 étapes utilisé avec les leaders accompagnés. 8/10 clients affirment que c'est un condensé d'outils pratiques. Valeur : 27€</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: flex-start;">
+          <span style="color: var(--gold); font-size: 18px; flex-shrink: 0; margin-top: 2px;">✦</span>
+          <div>
+            <strong style="font-size: 14px; color: var(--deep);">Audio Fondation (3 min) + Feuille de Route 7 Jours</strong>
+            <p style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Reçu dès le jour 1. Votre base mentale et votre roadmap pour démarrer en force.</p>
+          </div>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: flex-start;">
+          <span style="color: var(--gold); font-size: 18px; flex-shrink: 0; margin-top: 2px;">✦</span>
+          <div>
+            <strong style="font-size: 14px; color: var(--deep);">LinkedIn Leadership Checklist</strong>
+            <p style="font-size: 13px; color: var(--text-light); margin-top: 4px;">Optimisez votre profil LinkedIn pour révéler votre identité de leader avant même de vous connaître. Valeur : 25€</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NELLA ─── -->
+<section style="background: var(--cream); padding: 80px 5vw;">
+  <div class="nella-section">
+    <div class="nella-img-wrap reveal">
+      <div class="nella-initials">N.M</div>
+    </div>
+    <div class="nella-content">
+      <blockquote class="reveal">
+        "Vous n'êtes pas un mauvais manager. Vous êtes un manager traditionnel. Et personne ne vous a jamais appris à être inspirant."
+      </blockquote>
+      <p class="reveal">Nella Mehissou est consultante senior spécialisée en leadership et management, certifiée Process Communication Model. Depuis des années, elle accompagne les managers qui veulent passer du contrôle à l'inspiration — et transformer durablement leur posture.</p>
+      <p class="reveal">Sa méthode repose sur une conviction : quand vous comprenez vraiment comment votre équipe fonctionne, tout change. L'engagement monte. Les résultats suivent.</p>
+      <div class="nella-stats reveal">
+        <div class="nella-stat">
+          <strong>1 500+</strong>
+          <span>personnes formées</span>
+        </div>
+        <div class="nella-stat">
+          <strong>PCM</strong>
+          <span>certifiée NASA</span>
+        </div>
+        <div class="nella-stat">
+          <strong>5 sem.</strong>
+          <span>pour tout changer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section id="pricing" class="pricing-section">
+  <span class="section-label reveal" style="color: var(--rose); display: block; margin-bottom: 12px;">L'investissement</span>
+  <h2 class="section-title reveal" style="color: var(--cream); margin-bottom: 48px;">Rejoignez l'Ascension™<br>avant que les places soient prises</h2>
+
+  <div class="pricing-card reveal">
+    <div class="pricing-badge">🔥 Early-Bird — 6 places seulement</div>
+
+    <p class="pricing-old">Valeur totale : 1 397€</p>
+    <div class="pricing-price"><sup>€</sup>597</div>
+    <p class="pricing-desc">soit 57% de réduction · paiement unique · accès immédiat</p>
+
+    <ul class="pricing-includes">
+      <li><div class="pi-check">✓</div>4 séances intensives + 1 séance bonus ancrage</li>
+      <li><div class="pi-check">✓</div>Portrait de Personnalité™ PCM + rapport +30 pages</li>
+      <li><div class="pi-check">✓</div>Coaching 1-à-1 exclusif (45 min) avec Nella</li>
+      <li><div class="pi-check">✓</div>Workbook "4 Questions Puissantes" à imprimer</li>
+      <li><div class="pi-check">✓</div>Suivi personnalisé 30 jours (WhatsApp direct)</li>
+      <li><div class="pi-check">✓</div>Accès communauté LEVEL'UP™</li>
+      <li><div class="pi-check" style="background: linear-gradient(135deg, var(--gold), #e8b96a);">★</div><span style="color: var(--violet); font-weight: 600;">+ 3 surprises Early-Bird (si vous êtes parmi les 6 premiers)</span></li>
+    </ul>
+
+    <div class="pricing-guarantee">
+      <strong>🔒 Garantie solide</strong> — En 5 semaines, votre posture change ou votre influence monte. Si ce n'est pas le cas : Nella vous offre un deuxième coaching 1-à-1 (150€) pour analyser et ajuster ensemble.
+    </div>
+
+    <a href="#" class="btn-primary" style="width: 100%; text-align: center; display: block;">
+      Je sécurise ma place maintenant →
+    </a>
+
+    <p class="pricing-scarcity">⚠️ Max 12 participants. Quand c'est full, c'est full — prochain lancement en mai 2026.</p>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ─── -->
+<section class="final-cta">
+  <h2 class="section-title reveal">Votre équipe mérite<br>un <em style="font-style:italic; color: var(--gold)">leader inspirant.</em></h2>
+  <p class="final-cta-sub reveal">Vous aussi vous le méritez. Rejoignez les 6 Early-Birds et commencez votre Ascension™ dès aujourd'hui.</p>
+  <a href="#pricing" class="btn-primary reveal">Rejoindre l'Ascension™ — 597€</a>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">Nella Mehissou™</div>
+  <p>Workshop Ascension™ · Tous droits réservés</p>
+  <p style="font-size: 11px; color: rgba(253,246,238,0.2);">Leadership · PCM · Management</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
